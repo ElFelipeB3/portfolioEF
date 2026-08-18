@@ -1,0 +1,1173 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Portfolio | Artista Visual y Diseño Gráfico</title>
+  
+  <!-- Tipografías & Iconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ========================================================
+       SISTEMA DE TEMAS (MODO NOCHE / MODO DÍA)
+       ======================================================== */
+    :root[data-theme="dark"] {
+      --bg-dark: #07080b;
+      --bg-card: rgba(18, 22, 32, 0.6);
+      --bg-card-hover: rgba(28, 34, 48, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #ccff00;
+      --accent-rgb: 204, 255, 0;
+      --accent-glow: rgba(204, 255, 0, 0.45);
+      --mc-green: #55ff55;
+      --text: #f3f5f8;
+      --text-muted: #8e98a8;
+      --header-bg: rgba(7, 8, 11, 0.88);
+      --media-card-bg: #0d1017;
+      --badge-bg: rgba(6, 7, 10, 0.88);
+      --glow-opacity-1: 0.08;
+      --glow-opacity-2: 0.05;
+      --theme-toggle-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    :root[data-theme="light"] {
+      --bg-dark: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.8);
+      --bg-card-hover: rgba(255, 255, 255, 0.95);
+      --bg-glass: rgba(0, 0, 0, 0.04);
+      --border: rgba(0, 0, 0, 0.09);
+      --accent: #74a800;
+      --accent-rgb: 116, 168, 0;
+      --accent-glow: rgba(116, 168, 0, 0.35);
+      --mc-green: #15803d;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --header-bg: rgba(248, 250, 252, 0.9);
+      --media-card-bg: #e2e8f0;
+      --badge-bg: rgba(15, 23, 42, 0.85);
+      --glow-opacity-1: 0.12;
+      --glow-opacity-2: 0.08;
+      --theme-toggle-bg: rgba(0, 0, 0, 0.06);
+    }
+
+    :root {
+      --wa-color: #25d366;
+      --radius: 20px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Luces ambientales de fondo */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -120px;
+      left: 20%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), var(--glow-opacity-1)) 0%, transparent 70%);
+      filter: blur(140px);
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: 10%;
+      right: 15%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 180, 255, var(--glow-opacity-2)) 0%, transparent 70%);
+      filter: blur(150px);
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #191e2b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.5rem;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+      text-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+    }
+
+    .mc-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(85, 255, 85, 0.35);
+      padding: 0.4rem 0.85rem;
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .mc-switch-btn:hover {
+      border-color: var(--mc-green);
+      box-shadow: 0 0 16px rgba(85, 255, 85, 0.4);
+      color: var(--mc-green);
+      transform: translateY(-2px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle-btn {
+      background: var(--theme-toggle-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      color: var(--accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseAura 2s infinite;
+    }
+
+    /* Wrapper */
+    .wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    /* Hero */
+    .hero-section-full {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3.5rem 1rem 2rem;
+      gap: 2rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-pill i { color: var(--accent); }
+
+    .hero-title-main {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      max-width: 1000px;
+    }
+
+    .hero-title-main .glow-word {
+      background: linear-gradient(135deg, var(--text) 15%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      filter: drop-shadow(0 0 25px rgba(var(--accent-rgb), 0.3));
+    }
+
+    .hero-subtitle-main {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    .hero-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 0.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      backdrop-filter: blur(14px);
+      transition: var(--transition);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.4);
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(var(--accent-rgb), 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hero-tags-stream {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .stream-tag {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .stream-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Herramientas */
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .section-header .title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tools-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .tool-tile img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+      transition: var(--transition);
+    }
+
+    .tool-tile span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      transition: var(--transition);
+    }
+
+    .tool-tile:hover {
+      border-color: rgba(var(--accent-rgb), 0.5);
+      background: rgba(var(--accent-rgb), 0.05);
+      transform: translateY(-4px);
+    }
+
+    .tool-tile:hover img { transform: scale(1.1); }
+    .tool-tile:hover span { color: var(--text); }
+
+    /* Galería */
+    .showcase-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-flow: dense;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .media-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--media-card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 240px;
+    }
+
+    .media-card.span-2 { grid-column: span 2; }
+    .media-card.span-banner { grid-column: span 2; aspect-ratio: 16/9; }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .media-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(var(--accent-rgb), 0.2);
+    }
+
+    .media-card:hover img { transform: scale(1.05); }
+
+    .media-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .media-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .media-card:hover .media-badge {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .media-card:hover .media-badge span { background: #000; box-shadow: none; }
+    .media-card.hide { display: none; }
+
+    /* WhatsApp Flotante */
+    .wa-floating-btn {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      z-index: 999;
+      background: var(--wa-color);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      animation: floatSlow 4s ease-in-out infinite;
+      transition: var(--transition);
+    }
+
+    .wa-floating-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 14px 35px rgba(37, 211, 102, 0.6);
+      color: #fff;
+    }
+
+    .wa-floating-btn svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(4, 5, 8, 0.96);
+      backdrop-filter: blur(20px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+      object-fit: contain;
+    }
+
+    .lightbox-tag {
+      margin-top: 0.85rem;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.35rem 1.2rem;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: #fff;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      padding: 0.45rem;
+      transition: var(--transition);
+      display: flex;
+    }
+
+    .lightbox-close:hover { background: var(--accent); color: #000; }
+
+    /* Modales Informativos */
+    .info-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: rgba(4, 5, 8, 0.85);
+      backdrop-filter: blur(15px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+    }
+
+    .info-modal.active { display: flex; }
+
+    .info-modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .info-modal-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .info-modal-box p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-features-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+      }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1rem;
+        gap: 0.6rem;
+      }
+      .brand-group {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .nav-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .status-badge {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.75rem;
+      }
+      .wrapper {
+        padding: 1rem 1rem 4.5rem;
+        gap: 3rem;
+      }
+      .hero-section-full {
+        padding: 2rem 0.5rem 1rem;
+        gap: 1.5rem;
+      }
+      .hero-title-main {
+        font-size: 2.2rem;
+        letter-spacing: -1px;
+      }
+      .hero-subtitle-main {
+        font-size: 0.95rem;
+      }
+      .tools-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+      .gallery-masonry {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .media-card.span-2,
+      .media-card.span-banner {
+        grid-column: span 1;
+        aspect-ratio: 4/3;
+        min-height: 220px;
+      }
+      .wa-floating-btn {
+        bottom: 1.25rem;
+        right: 1.25rem;
+        padding: 0.85rem;
+        border-radius: 50%;
+      }
+      .wa-floating-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      
+      <div class="brand-group">
+        <a href="#" class="brand">
+          <i data-lucide="sparkles" style="color: var(--accent); width: 20px; height: 20px;"></i>
+          PORTFOLIO<span>.</span>
+        </a>
+
+        <div class="divider-v"></div>
+
+        <a href="minecraft.html" class="mc-switch-btn" title="Ir al portfolio de Minecraft">
+          <i data-lucide="box" style="width: 14px; height: 14px; color: var(--mc-green);"></i>
+          <span>Minecraft Portfolio</span>
+          <i data-lucide="arrow-up-right" style="width: 12px; height: 12px; opacity: 0.6;"></i>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema día/noche" aria-label="Cambiar tema">
+          <i data-lucide="sun" id="theme-icon" style="width: 18px; height: 18px;"></i>
+        </button>
+
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Disponible
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="wrapper">
+
+    <!-- 01. HERO SIN FOTO: ELEGANTE & TIPOGRÁFICO -->
+    <section class="hero-section-full">
+      <div class="hero-pill">
+        <i data-lucide="sparkles" style="width: 15px; height: 15px;"></i>
+        Artista Visual y Diseño gráfico
+      </div>
+      
+      <h1 class="hero-title-main">
+        DISEÑO QUE <br>
+        <span class="glow-word">CONECTA E IMPACTA</span>.
+      </h1>
+      
+      <p class="hero-subtitle-main">
+        Creación de identidades de marca memorables, miniaturas de alto CTR para creadores, banners panorámicos en 4K y piezas publicitarias pensadas para destacar.
+      </p>
+
+      <!-- Tarjetas de Enfoque Visual -->
+      <div class="hero-features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
+          </div>
+          <h3>Branding & Logos</h3>
+          <p>Identidades visuales limpias, versátiles y de alto impacto estético.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i data-lucide="zap" style="width: 22px; height: 22px;"></i>
+          </div>
+          <h3>Miniaturas & CTR</h3>
+          <p>Composiciones llamativas enfocadas en retención y conversión.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i data-lucide="monitor" style="width: 22px; height: 22px;"></i>
+          </div>
+          <h3>Banners & Redes</h3>
+          <p>Cabeceras en resolución 4K para Twitch, YouTube y plataformas.</p>
+        </div>
+      </div>
+
+      <div class="hero-tags-stream">
+        <span class="stream-tag">Logotipos</span>
+        <span class="stream-tag">Banners 4K</span>
+        <span class="stream-tag">Miniaturas CTR</span>
+        <span class="stream-tag">Publicidad Digital</span>
+        <span class="stream-tag">Identidad Visual</span>
+      </div>
+    </section>
+
+    <!-- 02. HERRAMIENTAS & SOFTWARES -->
+    <section>
+      <div class="section-header">
+        <div class="title-group">
+          <i data-lucide="wrench" style="color: var(--accent); width: 18px; height: 18px;"></i>
+          <h2>Software Oficial & Herramientas</h2>
+        </div>
+      </div>
+
+      <div class="tools-container">
+        <div class="tool-tile">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" alt="Photoshop" loading="lazy">
+          <span>Photoshop</span>
+        </div>
+
+        <div class="tool-tile">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="Illustrator" loading="lazy">
+          <span>Illustrator</span>
+        </div>
+
+        <div class="tool-tile">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="After Effects" loading="lazy">
+          <span>After Effects</span>
+        </div>
+
+        <div class="tool-tile">
+          <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/canva-icon.png" alt="Canva Pro" loading="lazy">
+          <span>Canva Pro</span>
+        </div>
+
+        <div class="tool-tile">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" alt="Figma" loading="lazy">
+          <span>Figma</span>
+        </div>
+
+        <div class="tool-tile">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg" alt="Blender 3D" loading="lazy">
+          <span>Blender 3D</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. GALERÍA FULL WIDTH RESPONSIVE -->
+    <section class="showcase-flow">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">TODOS</button>
+        <button class="filter-btn" data-filter="logos">LOGOS</button>
+        <button class="filter-btn" data-filter="banners">BANNERS</button>
+        <button class="filter-btn" data-filter="miniaturas">MINIATURAS</button>
+        <button class="filter-btn" data-filter="publicidad">PUBLICIDAD</button>
+      </div>
+
+      <div class="gallery-masonry">
+
+        <!-- LOTE 1 ORIGINAL -->
+        <div class="media-card span-2" data-category="logos" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/rpQjNVVQ/IMG-4340.png" alt="Logo" loading="lazy">
+          <div class="media-badge"><span></span> LOGO BRANDING</div>
+        </div>
+
+        <div class="media-card span-2" data-category="logos" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/Rq5LZqRX/IMG-4342.png" alt="Logo" loading="lazy">
+          <div class="media-badge"><span></span> LOGO DESIGN</div>
+        </div>
+
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/C5f40bjb/IMG-4499.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> BANNER 4K</div>
+        </div>
+
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/J0BQ8jbN/IMG-4501.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> HEADER / BANNER</div>
+        </div>
+
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/FR6xwTJ0/IMG-4522.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> BANNER SOCIAL</div>
+        </div>
+
+        <div class="media-card span-2" data-category="miniaturas" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/hhW1thrC/IMG-4523.jpg" alt="Miniatura" loading="lazy">
+          <div class="media-badge"><span></span> MINIATURA CTR</div>
+        </div>
+
+        <div class="media-card span-2" data-category="logos" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/yW4y8Wj8/LA-PORTADA.png" alt="Logo Portada" loading="lazy">
+          <div class="media-badge"><span></span> LOGO / PORTADA</div>
+        </div>
+
+        <!-- LOTE 2 NUEVAS IMÁGENES -->
+        <!-- 1. Banner -->
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/nc2yMQgS/1.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> BANNER 4K</div>
+        </div>
+
+        <!-- 2. Logo -->
+        <div class="media-card span-2" data-category="logos" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/qvZWxHkT/2.jpg" alt="Logo" loading="lazy">
+          <div class="media-badge"><span></span> LOGO / VECTOR</div>
+        </div>
+
+        <!-- 3. Banner -->
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/pL13JM2T/3.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> BANNER SOCIAL</div>
+        </div>
+
+        <!-- 4. Banner -->
+        <div class="media-card span-banner" data-category="banners" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/dVSgjcq3/4.jpg" alt="Banner" loading="lazy">
+          <div class="media-badge"><span></span> HEADER / BANNER</div>
+        </div>
+
+        <!-- 5. Miniatura -->
+        <div class="media-card span-2" data-category="miniaturas" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/4xFjQRJm/5.jpg" alt="Miniatura" loading="lazy">
+          <div class="media-badge"><span></span> MINIATURA CTR</div>
+        </div>
+
+        <!-- 6. Miniatura -->
+        <div class="media-card span-2" data-category="miniaturas" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/LsYwyQXZ/6.jpg" alt="Miniatura" loading="lazy">
+          <div class="media-badge"><span></span> MINIATURA GAMING</div>
+        </div>
+
+        <!-- 7. Publicidad -->
+        <div class="media-card span-2" data-category="publicidad" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/mrzJdpDH/7.jpg" alt="Publicidad" loading="lazy">
+          <div class="media-badge"><span></span> PUBLICIDAD DIGITAL</div>
+        </div>
+
+        <!-- 8. Publicidad -->
+        <div class="media-card span-2" data-category="publicidad" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/ZqB2fsRN/8.jpg" alt="Publicidad" loading="lazy">
+          <div class="media-badge"><span></span> FLYER / PROMO</div>
+        </div>
+
+        <!-- 9. Publicidad -->
+        <div class="media-card span-2" data-category="publicidad" onclick="openLightbox(this)">
+          <img src="https://i.postimg.cc/hGz6CZjT/9.jpg" alt="Publicidad" loading="lazy">
+          <div class="media-badge"><span></span> ADS CAMPAIGN</div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- WHATSAPP FLOTANTE (CONECTADO A +57 323 6665429) -->
+  <a href="https://wa.me/573236665429?text=Hola!%20Vengo%20desde%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20dise%C3%B1o" target="_blank" class="wa-floating-btn" aria-label="Contacto por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zM12.05 20.2c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1.01 2.55.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.3z"/>
+    </svg>
+    <span>¡Hablemos por WhatsApp!</span>
+  </a>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <div class="lightbox-close" onclick="closeLightbox()"><i data-lucide="x"></i></div>
+      <img id="lightbox-img" src="" alt="Vista Previa">
+      <div id="lightbox-tag" class="lightbox-tag">TAG</div>
+    </div>
+  </div>
+
+  <!-- Modales Informativos -->
+  <div class="info-modal" id="modal-terms" onclick="closeModalInfo('modal-terms')">
+    <div class="info-modal-box" onclick="event.stopPropagation()">
+      <h3>Términos y Condiciones</h3>
+      <p>1. <strong>Derechos de Autor y Uso:</strong> Todos los diseños entregados son para el uso comercial y personal acordado previamente con el cliente.</p>
+      <p>2. <strong>Tiempos de Entrega:</strong> Los tiempos de producción varían según la complejidad del proyecto y se coordinan al iniciar la cotización.</p>
+      <p>3. <strong>Revisiones:</strong> Se incluyen revisiones pactadas para garantizar que el resultado final cumpla con todas las expectativas.</p>
+    </div>
+  </div>
+
+  <div class="info-modal" id="modal-privacy" onclick="closeModalInfo('modal-privacy')">
+    <div class="info-modal-box" onclick="event.stopPropagation()">
+      <h3>Políticas de Privacidad</h3>
+      <p>1. <strong>Confidencialidad:</strong> Los datos de contacto, enlaces y archivos compartidos por los clientes son estrictamente privados y no se comparten con terceros.</p>
+      <p>2. <strong>Exhibición en Portfolio:</strong> Los trabajos terminados pueden ser exhibidos en este portafolio con fines demostrativos, respetando cualquier acuerdo de confidencialidad previo.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Portfolio Creativo. Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a onclick="openModalInfo('modal-terms')">Términos y Condiciones</a>
+      <span>•</span>
+      <a onclick="openModalInfo('modal-privacy')">Políticas de Privacidad</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    lucide.createIcons();
+
+    // ========================================================
+    // 1. MODO DÍA / MODO NOCHE
+    // ========================================================
+    function toggleTheme() {
+      const root = document.documentElement;
+      const currentTheme = root.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', newTheme);
+      
+      const themeIcon = document.getElementById('theme-icon');
+      if (newTheme === 'light') {
+        themeIcon.setAttribute('data-lucide', 'moon');
+      } else {
+        themeIcon.setAttribute('data-lucide', 'sun');
+      }
+      lucide.createIcons();
+      localStorage.setItem('theme', newTheme);
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'light') {
+      document.getElementById('theme-icon').setAttribute('data-lucide', 'moon');
+      lucide.createIcons();
+    }
+
+    // ========================================================
+    // 2. FILTROS & LIGHTBOX
+    // ========================================================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const mediaCards = document.querySelectorAll('.media-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        mediaCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hide');
+          } else {
+            card.classList.add('hide');
+          }
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTag = document.getElementById('lightbox-tag');
+
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const badge = card.querySelector('.media-badge');
+
+      lightboxImg.src = img.src;
+      lightboxTag.innerText = badge.innerText.trim();
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() { lightbox.classList.remove('active'); }
+
+    function openModalInfo(id) { document.getElementById(id).classList.add('active'); }
+    function closeModalInfo(id) { document.getElementById(id).classList.remove('active'); }
+  </script>
+</body>
+</html>

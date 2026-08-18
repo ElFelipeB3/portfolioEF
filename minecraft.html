@@ -1,0 +1,446 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELFELIPEB3 | Constructor de Minecraft</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'monospace'],
+                        body: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#050408',
+                        darkCard: '#0d0b12',
+                        magmaOrange: '#f97316',
+                        magmaRed: '#dc2626',
+                        fireGold: '#fbbf24',
+                        gamingRed: '#cf2e3e'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-image: linear-gradient(rgba(5, 4, 8, 0.65), rgba(5, 4, 8, 0.85)), url('fondopagina.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: #f1f5f9;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #canvas3d-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .fire-glow { box-shadow: 0 0 35px rgba(249, 115, 22, 0.4); }
+        .fire-text { text-shadow: 0 0 15px rgba(249, 115, 22, 0.9), 0 0 30px rgba(220, 38, 38, 0.5); }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            background: linear-gradient(135deg, rgba(13, 11, 18, 0.8) 0%, rgba(5, 4, 8, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .tilt-card:hover {
+            border-color: rgba(249, 115, 22, 0.8);
+            box-shadow: 0 0 35px rgba(249, 115, 22, 0.35);
+        }
+        .tilt-inner { transform: translateZ(30px); }
+
+        .glow-card {
+            background: rgba(13, 11, 18, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s;
+        }
+        .glow-card:hover {
+            border-color: rgba(249, 115, 22, 0.6);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .gaming-tag {
+            background-color: #dc2626;
+            color: #ffffff;
+            font-family: "Press Start 2P", monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            clip-path: polygon(0 0, 90% 0, 100% 35%, 100% 100%, 10% 100%, 0 65%);
+            display: inline-block;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.6);
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow { animation: spinSlow 20s linear infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050408; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .modal-active { opacity: 1 !important; pointer-events: auto !important; transform: scale(1) !important; }
+    </style>
+</head>
+<body class="antialiased text-gray-200">
+
+    <div id="canvas3d-container"></div>
+
+    <!-- CABECERA -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-orange-950/40 px-6 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-md border border-magmaOrange overflow-hidden bg-black flex items-center justify-center fire-glow">
+                        <img src="perfil2.png" alt="EF Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-pixel text-xs tracking-wider text-white hover:text-magmaOrange transition">ELFELIPEB3</span>
+                </a>
+
+                <a href="index.html" class="hidden sm:inline-flex items-center gap-2 bg-white/5 border border-white/10 hover:border-orange-500/50 px-3 py-1.5 rounded-lg text-xs font-pixel text-gray-300 hover:text-white transition">
+                    <i class="fa-solid fa-paintbrush text-magmaOrange"></i>
+                    <span>Diseño Gráfico</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex items-center gap-6 font-pixel text-xs tracking-widest">
+                    <a href="#inicio" data-i18n="nav-inicio" class="text-magmaOrange border-b-2 border-magmaOrange pb-1">INICIO</a>
+                    <a href="#proyectos" data-i18n="nav-proyectos" class="text-gray-400 hover:text-white transition">PROYECTOS</a>
+                    <a href="#sobre-mi" data-i18n="nav-sobremi" class="text-gray-400 hover:text-white transition">SOBRE MÍ</a>
+                    <a href="#contactame" class="text-gray-400 hover:text-white transition" data-i18n="nav-contacto">CONTÁCTAME</a>
+                </nav>
+
+                <div class="relative inline-block text-left font-pixel text-xs tracking-wider border-l border-orange-900/50 pl-4">
+                    <select id="lang-select" onchange="toggleLanguage(this.value)" class="bg-darkCard text-white border border-orange-800/40 px-2 py-1 rounded cursor-pointer focus:outline-none focus:border-magmaOrange">
+                        <option value="es">ES</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="relative min-h-screen pt-28 pb-20 flex flex-col justify-center items-center px-6 overflow-hidden z-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+            <div class="lg:col-span-6 text-center lg:text-left space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                <div data-i18n="hero-sub" class="inline-block px-4 py-1.5 rounded-full bg-orange-950/70 border border-orange-500/50 text-fireGold font-pixel text-[11px] tracking-widest">
+                    BIENVENIDO A MI PORTFOLIO
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-pixel text-white tracking-wide leading-tight uppercase">ELFELIPEB3</h1>
+                <h4 data-i18n="hero-title" class="text-magmaOrange font-pixel text-lg sm:text-2xl tracking-wider uppercase fire-text">CONSTRUCTOR DE MINECRAFT</h4>
+                <p data-i18n="hero-desc" class="text-gray-200 text-lg sm:text-xl font-body max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
+                    Creo construcciones únicas y experiencias inmersivas que cobran vida en Minecraft, bloque a bloque con la fuerza del fuego y la perfección arquitectónica.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#proyectos" data-i18n="hero-btn" class="px-8 py-4 bg-gradient-to-r from-magmaOrange via-magmaRed to-fireGold hover:opacity-90 text-white font-pixel text-xs tracking-wider rounded-lg transition duration-300 transform hover:-translate-y-1 fire-glow flex items-center gap-2">
+                        VER PROYECTOS <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-6 flex justify-center relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="absolute w-80 h-80 rounded-full bg-magmaOrange/30 blur-[90px] animate-pulse"></div>
+                <div class="relative z-10 max-w-[420px] w-full aspect-square rounded-full overflow-hidden fire-glow border-2 border-magmaOrange/50 cursor-pointer" data-tilt data-tilt-max="15" data-tilt-glare data-tilt-max-glare="0.3">
+                    <img src="perfil.png" alt="FelipeB3 Render" class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+            <span data-i18n="scroll-down" class="text-xs text-gray-300 font-pixel tracking-widest uppercase">DESLIZA</span>
+            <i class="fa-solid fa-chevron-down text-magmaOrange animate-bounce text-base"></i>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="py-24 px-6 relative z-20 border-t border-orange-950/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-14" data-aos="fade-up">
+                <h2 data-i18n="sec-proyectos" class="text-xl sm:text-3xl font-pixel uppercase text-white tracking-wider fire-text">PROYECTOS</h2>
+                <div class="h-[2px] flex-grow bg-gradient-to-r from-magmaOrange to-transparent"></div>
+            </div>
+            <div id="filter-container" class="flex gap-3 mb-12 overflow-x-auto pb-4 no-scrollbar scroll-smooth" data-aos="fade-up"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="py-24 px-6 relative overflow-hidden z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-16" data-aos="fade-up">
+                <h2 data-i18n="sec-sobremi" class="text-xl sm:text-3xl font-pixel uppercase text-white tracking-wider fire-text">SOBRE MÍ</h2>
+                <div class="h-[2px] flex-grow bg-gradient-to-r from-magmaOrange to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-8" data-aos="fade-right">
+                    <p data-i18n="about-text" class="text-gray-200 text-lg sm:text-xl font-body font-light leading-relaxed">
+                        Soy un constructor apasionado de Minecraft con más de 5 años de trayectoria profesional. Me especializo en el diseño de mundos inmersivos, mapas de aventuras y estructuras personalizadas.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-darkCard/80 p-5 rounded-2xl border border-orange-500/20 text-center"><span class="block text-2xl font-pixel text-magmaOrange fire-text">+500</span><span class="text-[10px] font-pixel text-gray-400 uppercase block mt-2">PROYECTOS</span></div>
+                        <div class="bg-darkCard/80 p-5 rounded-2xl border border-orange-500/20 text-center"><span class="block text-2xl font-pixel text-magmaOrange fire-text">+5</span><span class="text-[10px] font-pixel text-gray-400 uppercase block mt-2">AÑOS EXP</span></div>
+                        <div class="bg-darkCard/80 p-5 rounded-2xl border border-orange-500/20 text-center"><span class="block text-2xl font-pixel text-magmaOrange fire-text">+100</span><span class="text-[10px] font-pixel text-gray-400 uppercase block mt-2">CLIENTES</span></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 flex justify-center items-center relative py-6" data-aos="zoom-in">
+                    <div class="absolute w-64 h-64 rounded-full bg-magmaOrange/25 blur-2xl animate-pulse"></div>
+                    <div class="w-60 h-60 rounded-full border-4 border-double border-magmaOrange animate-spin-slow opacity-85 flex items-center justify-center p-3"></div>
+                    <div class="absolute w-40 h-40 rounded-full overflow-hidden border-4 border-magmaOrange bg-black p-1" data-tilt>
+                        <img src="perfil2.png" alt="EF Logo" class="w-full h-full object-cover rounded-full">
+                    </div>
+                </div>
+                <div class="lg:col-span-4 space-y-6" data-aos="fade-left">
+                    <div class="space-y-2"><div class="flex justify-between text-xs font-pixel tracking-widest uppercase text-gray-200"><span>Construcción</span><span class="text-magmaOrange">98%</span></div><div class="h-3.5 w-full bg-orange-950/40 rounded-full overflow-hidden p-[2px]"><div class="h-full bg-gradient-to-r from-magmaOrange to-fireGold rounded-full fire-glow" style="width: 98%"></div></div></div>
+                    <div class="space-y-2"><div class="flex justify-between text-xs font-pixel tracking-widest uppercase text-gray-200"><span>Terraformación</span><span class="text-magmaOrange">92%</span></div><div class="h-3.5 w-full bg-orange-950/40 rounded-full overflow-hidden p-[2px]"><div class="h-full bg-gradient-to-r from-magmaOrange to-fireGold rounded-full fire-glow" style="width: 92%"></div></div></div>
+                    <div class="space-y-2"><div class="flex justify-between text-xs font-pixel tracking-widest uppercase text-gray-200"><span>Orgánicos</span><span class="text-magmaOrange">85%</span></div><div class="h-3.5 w-full bg-orange-950/40 rounded-full overflow-hidden p-[2px]"><div class="h-full bg-gradient-to-r from-magmaOrange to-fireGold rounded-full fire-glow" style="width: 85%"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTÁCTAME -->
+    <section id="contactame" class="py-24 px-6 relative z-20 border-t border-orange-950/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-16" data-aos="fade-up">
+                <h2 data-i18n="sec-contacto" class="text-xl sm:text-3xl font-pixel uppercase text-white tracking-wider fire-text">CONTÁCTAME</h2>
+                <div class="h-[2px] flex-grow bg-gradient-to-r from-magmaOrange to-transparent"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="https://discord.com" target="_blank" class="glow-card p-8 rounded-2xl flex items-center gap-6 group" data-aos="fade-up"><div class="w-16 h-16 rounded-xl bg-[#5865F2]/20 flex items-center justify-center text-[#5865F2] text-3xl group-hover:scale-110 transition"><i class="fa-brands fa-discord"></i></div><div><h4 class="font-pixel text-sm text-white">DISCORD</h4><p class="text-gray-300 text-sm font-body mt-1">Hablemos por Discord</p></div></a>
+                <a href="https://tiktok.com" target="_blank" class="glow-card p-8 rounded-2xl flex items-center gap-6 group" data-aos="fade-up" data-aos-delay="100"><div class="w-16 h-16 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400 text-3xl group-hover:scale-110 transition"><i class="fa-brands fa-tiktok"></i></div><div><h4 class="font-pixel text-sm text-white">TIKTOK</h4><p class="text-gray-300 text-sm font-body mt-1">Mira mis builds</p></div></a>
+                <a href="mailto:tu-correo@ejemplo.com" class="glow-card p-8 rounded-2xl flex items-center gap-6 group" data-aos="fade-up" data-aos-delay="200"><div class="w-16 h-16 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-3xl group-hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></div><div><h4 class="font-pixel text-sm text-white">CORREO</h4><p class="text-gray-300 text-sm font-body mt-1">Envíame un correo</p></div></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL PROYECTO -->
+    <div id="project-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div class="relative max-w-4xl w-full bg-darkCard border border-orange-500/30 rounded-3xl overflow-hidden shadow-2xl transition-transform duration-300 transform scale-95 flex flex-col md:flex-row h-auto md:h-[500px]">
+            <button onclick="closeProject()" class="absolute top-4 right-4 z-50 bg-black/60 hover:bg-magmaRed text-white w-10 h-10 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="w-full md:w-3/5 relative bg-black flex items-center justify-center overflow-hidden h-[250px] md:h-full">
+                <img id="modal-image" src="" alt="Proyecto" class="w-full h-full object-cover">
+                <button onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-magmaOrange text-white p-3 rounded-full transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-magmaOrange text-white p-3 rounded-full transition"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="w-full md:w-2/5 p-8 flex flex-col justify-between bg-gradient-to-b from-darkCard to-black h-full">
+                <div class="space-y-4">
+                    <div id="modal-tags" class="flex flex-wrap gap-1"></div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-pixel text-white tracking-wide mt-4"></h3>
+                </div>
+                <div class="border-t border-orange-950/40 pt-4 mt-6">
+                    <span class="text-xs text-magmaOrange font-pixel tracking-widest block mb-2 uppercase">Galería</span>
+                    <div class="flex gap-2" id="modal-thumbnails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script>
+        AOS.init({ once: false, mirror: true });
+        
+        let activeCategory = 'todos';
+
+        // Traducciones
+        const translations = {
+            es: {
+                "nav-inicio": "INICIO",
+                "nav-proyectos": "PROYECTOS",
+                "nav-sobremi": "SOBRE MÍ",
+                "nav-contacto": "CONTÁCTAME",
+                "hero-sub": "BIENVENIDO A MI PORTFOLIO",
+                "hero-title": "CONSTRUCTOR DE MINECRAFT",
+                "hero-desc": "Creo construcciones únicas y experiencias inmersivas que cobran vida en Minecraft, bloque a bloque con la fuerza del fuego y la perfección arquitectónica.",
+                "hero-btn": "VER PROYECTOS",
+                "scroll-down": "DESLIZA",
+                "sec-proyectos": "PROYECTOS",
+                "sec-sobremi": "SOBRE MÍ",
+                "sec-contacto": "CONTÁCTAME",
+                "about-text": "Soy un constructor apasionado de Minecraft con más de 5 años de trayectoria profesional. Me especializo en el diseño de mundos inmersivos, mapas de aventuras y estructuras personalizadas."
+            },
+            en: {
+                "nav-inicio": "HOME",
+                "nav-proyectos": "PROJECTS",
+                "nav-sobremi": "ABOUT ME",
+                "nav-contacto": "CONTACT",
+                "hero-sub": "WELCOME TO MY PORTFOLIO",
+                "hero-title": "MINECRAFT BUILDER",
+                "hero-desc": "I create unique builds and immersive experiences that come to life in Minecraft, block by block with the power of fire and architectural perfection.",
+                "hero-btn": "VIEW PROJECTS",
+                "scroll-down": "SCROLL",
+                "sec-proyectos": "PROJECTS",
+                "sec-sobremi": "ABOUT ME",
+                "sec-contacto": "CONTACT",
+                "about-text": "I am a passionate Minecraft builder with over 5 years of professional experience. I specialize in designing immersive worlds, adventure maps, and custom structures."
+            }
+        };
+
+        function toggleLanguage(lang) {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // Datos locales de proyectos (Carga instantánea y segura)
+        const projectsData = {
+            'base_1': { title: "Facing Kingdoms", tags: ["FANTASÍA", "MEDIEVAL"], categories: ["fantasía", "medieval"], images: ["proyecto1.png", "proyecto2.jpg"] },
+            'base_3': { title: "Acuatic Lobby", tags: ["FANTASÍA"], categories: ["fantasía"], images: ["proyecto3.png"] },
+            'base_4': { title: "Lion Lobby", tags: ["MEDIEVAL"], categories: ["medieval"], images: ["proyecto4.png"] },
+            'base_5': { title: "Casttle paradise", tags: ["MEDIEVAL", "FANTASÍA", "CASTILLO"], categories: ["medieval", "fantasía", "castillo"], images: ["proyecto5.png"] },
+            'base_6': { title: "Desert Lobby", tags: ["MEDIEVAL", "DESIERTO"], categories: ["medieval", "desierto"], images: ["proyecto6.png"] },
+            'base_7': { title: "Medieval Lobby", tags: ["MEDIEVAL"], categories: ["medieval"], images: ["proyecto7.png"] }
+        };
+
+        function initPortfolio() {
+            const tags = ["FANTASÍA", "MEDIEVAL", "CASTILLO", "DESIERTO"];
+            const filterContainer = document.getElementById('filter-container');
+            filterContainer.innerHTML = `<button onclick="filterProjects('todos', this)" class="tab-btn shrink-0 px-5 py-2.5 rounded-lg ${activeCategory === 'todos' ? 'bg-magmaOrange text-white fire-glow' : 'bg-darkCard text-gray-300 border border-orange-950/40'} font-pixel text-xs tracking-wider uppercase transition">Todos</button>`;
+            
+            tags.forEach(tag => {
+                const tagId = tag.toLowerCase().trim();
+                const isActive = activeCategory === tagId;
+                filterContainer.innerHTML += `<button onclick="filterProjects('${tagId}', this)" class="tab-btn shrink-0 px-5 py-2.5 rounded-lg ${isActive ? 'bg-magmaOrange text-white fire-glow' : 'bg-darkCard text-gray-300 border border-orange-950/40'} font-pixel text-xs tracking-wider uppercase transition">${tag}</button>`;
+            });
+
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            for (const [key, proj] of Object.entries(projectsData)) {
+                const categoriesJSON = JSON.stringify(proj.categories);
+                let tagsHTML = '';
+                proj.tags.forEach(tag => { tagsHTML += `<span class="gaming-tag">${tag}</span>`; });
+                const isVisible = activeCategory === 'todos' || proj.categories.includes(activeCategory);
+
+                grid.innerHTML += `
+                    <div class="project-card tilt-card rounded-2xl overflow-hidden group cursor-pointer" data-categories='${categoriesJSON}' onclick="openProject('${key}')" data-aos="fade-up" style="display: ${isVisible ? 'block' : 'none'};">
+                        <div class="relative h-60 overflow-hidden tilt-inner">
+                            <img src="${proj.images[0]}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-1">${tagsHTML}</div>
+                        </div>
+                        <div class="p-6 flex items-center tilt-inner min-h-[80px]">
+                            <h3 class="text-lg sm:text-xl font-pixel text-white tracking-wide group-hover:text-magmaOrange transition">${proj.title}</h3>
+                        </div>
+                    </div>
+                `;
+            }
+            if (window.VanillaTilt) VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 15, speed: 400, glare: true, "max-glare": 0.3 });
+        }
+
+        let currentProject = null;
+        let currentImgIndex = 0;
+        function openProject(id) {
+            currentProject = projectsData[id];
+            currentImgIndex = 0;
+            document.getElementById('modal-title').innerText = currentProject.title;
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            currentProject.tags.forEach(t => tagsContainer.innerHTML += `<span class="gaming-tag">${t}</span>`);
+            updateModalImage();
+            document.getElementById('project-modal').classList.add('modal-active');
+            document.body.style.overflow = 'hidden';
+        }
+        function updateModalImage() {
+            document.getElementById('modal-image').src = currentProject.images[currentImgIndex];
+            const thumbsContainer = document.getElementById('modal-thumbnails');
+            thumbsContainer.innerHTML = '';
+            currentProject.images.forEach((img, idx) => {
+                const border = idx === currentImgIndex ? 'border-magmaOrange' : 'border-transparent';
+                thumbsContainer.innerHTML += `<div class="w-12 h-12 rounded border-2 ${border} overflow-hidden cursor-pointer bg-black" onclick="setImgIndex(${idx})"><img src="${img}" class="w-full h-full object-cover"></div>`;
+            });
+        }
+        function setImgIndex(i) { currentImgIndex = i; updateModalImage(); }
+        function nextImage() { currentImgIndex = (currentImgIndex + 1) % currentProject.images.length; updateModalImage(); }
+        function prevImage() { currentImgIndex = (currentImgIndex - 1 + currentProject.images.length) % currentProject.images.length; updateModalImage(); }
+        function closeProject() { document.getElementById('project-modal').classList.remove('modal-active'); document.body.style.overflow = ''; }
+
+        function filterProjects(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-magmaOrange', 'text-white', 'fire-glow'); b.classList.add('bg-darkCard', 'text-gray-300', 'border-orange-950/40'); });
+            if(btn) { btn.classList.remove('bg-darkCard', 'text-gray-300', 'border-orange-950/40'); btn.classList.add('bg-magmaOrange', 'text-white', 'fire-glow'); }
+            document.querySelectorAll('.project-card').forEach(card => {
+                const cats = JSON.parse(card.getAttribute('data-categories'));
+                card.style.display = (cat === 'todos' || cats.includes(cat)) ? 'block' : 'none';
+            });
+            AOS.refresh();
+        }
+
+        // MOTOR 3D
+        const container = document.getElementById('canvas3d-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050408, 0.05);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        const particleCount = 2800;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+        const colorOrange = new THREE.Color(0xf97316), colorGold = new THREE.Color(0xfbbf24);
+
+        for (let i = 0; i < particleCount; i++) {
+            const angle = Math.random() * Math.PI * 2, distance = Math.random() * 15 + 1.5, spiralFactor = distance * 0.35;
+            positions[i*3] = Math.cos(angle + spiralFactor) * distance;
+            positions[i*3+1] = (Math.random() - 0.5) * 4.5;
+            positions[i*3+2] = Math.sin(angle + spiralFactor) * distance - 8;
+            const mixed = colorOrange.clone().lerp(colorGold, distance/15.5);
+            colors[i*3] = mixed.r; colors[i*3+1] = mixed.g; colors[i*3+2] = mixed.b;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const material = new THREE.PointsMaterial({ size: 0.13, vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+        
+        const particleSystem = new THREE.Points(geometry, material);
+        scene.add(particleSystem);
+        camera.position.z = 8;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particleSystem.rotation.y += 0.0015;
+            particleSystem.rotation.x += 0.0005;
+            renderer.render(scene, camera);
+        }
+
+        window.onload = () => { initPortfolio(); animate(); };
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
